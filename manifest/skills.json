@@ -16,7 +16,7 @@
       "id": "software-architect",
       "name": "software-architect",
       "category": "custom-roles",
-      "path": "skills/custom/software-architect",
+      "path": "skills/software-architect",
       "detect_any": ["*"],
       "description": "Analyze project requirements, recommend architecture, map modules/dependencies, and produce architecture docs before implementation."
     },
@@ -24,7 +24,7 @@
       "id": "full-stack-developer",
       "name": "full-stack-developer",
       "category": "custom-roles",
-      "path": "skills/custom/full-stack-developer",
+      "path": "skills/full-stack-developer",
       "detect_any": ["package.json", "pyproject.toml", "requirements.txt"],
       "description": "Inspect existing codebase conventions, build end-to-end frontend and backend features, integrate APIs, and handle validation."
     },
@@ -32,7 +32,7 @@
       "id": "python-backend-engineer",
       "name": "python-backend-engineer",
       "category": "backend",
-      "path": "skills/custom/python-backend-engineer",
+      "path": "skills/python-backend-engineer",
       "detect_any": ["pyproject.toml", "requirements.txt", "manage.py", "main.py", "app.py"],
       "description": "Python, FastAPI, and Django backend engineering: REST APIs, PostgreSQL optimization, auth, async tasks, and testing."
     },
@@ -40,7 +40,7 @@
       "id": "ai-genai-engineer",
       "name": "ai-genai-engineer",
       "category": "ai-development",
-      "path": "skills/custom/ai-genai-engineer",
+      "path": "skills/ai-genai-engineer",
       "detect_any": ["langchain", "langgraph", "openai", "anthropic", "llamaindex", "chromadb", "qdrant"],
       "description": "LLM integrations, RAG pipelines, embeddings, vector DBs, tool calling, LangChain/LangGraph multi-agent workflows, and evals."
     },
@@ -48,7 +48,7 @@
       "id": "frontend-engineer",
       "name": "frontend-engineer",
       "category": "frontend",
-      "path": "skills/custom/frontend-engineer",
+      "path": "skills/frontend-engineer",
       "detect_any": ["package.json", "tsconfig.json", "vite.config.ts", "next.config.js", "next.config.mjs"],
       "description": "React and TypeScript component architecture, state management, API integration, responsive UI, accessibility, and performance."
     },
@@ -56,7 +56,7 @@
       "id": "database-engineer",
       "name": "database-engineer",
       "category": "backend",
-      "path": "skills/custom/database-engineer",
+      "path": "skills/database-engineer",
       "detect_any": ["alembic.ini", "prisma/schema.prisma", "migrations", "schema.sql", "drizzle.config.ts"],
       "description": "Database schema design, PostgreSQL optimization, indexing, safe migrations, and data integrity."
     },
@@ -64,7 +64,7 @@
       "id": "code-reviewer",
       "name": "code-reviewer",
       "category": "code-quality",
-      "path": "skills/custom/code-reviewer",
+      "path": "skills/code-reviewer",
       "detect_any": ["*"],
       "description": "Identify bugs, security vulnerabilities, unnecessary complexity, and performance bottlenecks with minimal safe fixes."
     },
@@ -72,7 +72,7 @@
       "id": "testing-engineer",
       "name": "testing-engineer",
       "category": "code-quality",
-      "path": "skills/custom/testing-engineer",
+      "path": "skills/testing-engineer",
       "detect_any": ["pytest.ini", "pyproject.toml", "vitest.config.ts", "jest.config.js", "tests", "__tests__"],
       "description": "Generate unit and integration tests, cover edge cases, test API endpoints, failure modes, and regression risks."
     },
@@ -80,7 +80,7 @@
       "id": "devops-engineer",
       "name": "devops-engineer",
       "category": "infrastructure",
-      "path": "skills/custom/devops-engineer",
+      "path": "skills/devops-engineer",
       "detect_any": ["Dockerfile", "docker-compose.yml", "docker-compose.yaml", ".github/workflows", "main.tf", "terraform.tf"],
       "description": "Docker, Docker Compose, CI/CD pipelines, AWS, Terraform, and deployment validation."
     }

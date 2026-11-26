@@ -1,0 +1,6 @@
+{
+  "name": "ultimate-dev-toolkit",
+  "version": "1.0.0",
+  "description": "All-in-one AI software development toolkit with stack-aware engineering skills, 11-phase workflows, and curated third-party integrations.",
+  "skills": "./skills"
+}

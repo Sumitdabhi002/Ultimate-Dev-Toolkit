@@ -1,0 +1,11 @@
+{
+  "name": "ultimate-dev-toolkit",
+  "displayName": "Ultimate Dev Toolkit",
+  "version": "1.0.0",
+  "description": "All-in-one software engineering toolkit: stack-aware skills, 11-phase workflows, and integrations for Superpowers, Paperclip, Graphify, Ponytail, Vercel, PlanetScale, Anthropic, and Terrashark.",
+  "suggestedPrompts": [
+    "Inspect this codebase, detect the stack, and propose an architecture before coding",
+    "Implement this feature following the 11-phase workflow with tests and code review",
+    "Review the current diff for bugs, security issues, and unnecessary complexity"
+  ]
+}

@@ -115,6 +115,8 @@ def run_cmd(cmd: str, cwd: Path, dry_run: bool = False) -> tuple[bool, str]:
 
 
 def resolve_target_dirs(target: Path, scope: str) -> list[Path]:
+    if scope == "plugin":
+        return [Path.home() / ".gemini" / "config" / "plugins" / "ultimate-dev-toolkit" / "skills"]
     if scope == "global":
         homes = detect_agent_homes()
         if homes:
@@ -128,7 +130,46 @@ def resolve_target_dirs(target: Path, scope: str) -> list[Path]:
     return dirs
 
 
+def install_plugin_bundle(dry_run: bool = False) -> str:
+    """Install full Antigravity plugin (plugin.json, rules/AGENTS.md, skills/) globally."""
+    plugin_dest = Path.home() / ".gemini" / "config" / "plugins" / "ultimate-dev-toolkit"
+    if dry_run:
+        return f"would_install_plugin -> {plugin_dest}"
+    plugin_dest.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(TOOLKIT_ROOT / "plugin.json", plugin_dest / "plugin.json")
+    rules_src = TOOLKIT_ROOT / "rules" / "AGENTS.md"
+    if rules_src.exists():
+        (plugin_dest / "rules").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(rules_src, plugin_dest / "rules" / "AGENTS.md")
+    return f"installed_plugin -> {plugin_dest}"
+
+
+def install_project_rule(target: Path, dry_run: bool = False) -> str:
+    """Install always-on rule into .agents/rules/ without touching existing AGENTS.md."""
+    rules_src = TOOLKIT_ROOT / "rules" / "AGENTS.md"
+    rule_dest = target / ".agents" / "rules" / "ultimate-dev-toolkit.md"
+    if not rules_src.exists():
+        return "missing_rule_source"
+    if rule_dest.exists() and rule_dest.read_bytes() == rules_src.read_bytes():
+        return "unchanged"
+    if dry_run:
+        return f"would_install_rule -> {rule_dest}"
+    rule_dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(rules_src, rule_dest)
+    return f"installed_rule -> {rule_dest}"
+
+
 def uninstall_toolkit(target: Path, scope: str, dry_run: bool = False) -> int:
+    if scope == "plugin":
+        plugin_dest = Path.home() / ".gemini" / "config" / "plugins" / "ultimate-dev-toolkit"
+        if plugin_dest.exists():
+            if dry_run:
+                print(f"[dry-run] Would remove {plugin_dest}")
+            else:
+                shutil.rmtree(plugin_dest)
+                print(f"Removed plugin {plugin_dest}")
+        return 0
+
     skills_manifest = load_json(MANIFEST_DIR / "skills.json")
     skill_names = {s["name"] for s in skills_manifest.get("custom_skills", [])}
     # Include integration wrapper folder names
@@ -148,6 +189,16 @@ def uninstall_toolkit(target: Path, scope: str, dry_run: bool = False) -> int:
                     shutil.rmtree(candidate)
                     print(f"Removed {candidate}")
                 removed += 1
+
+    if scope == "project":
+        rule_dest = target / ".agents" / "rules" / "ultimate-dev-toolkit.md"
+        if rule_dest.exists():
+            if dry_run:
+                print(f"[dry-run] Would remove {rule_dest}")
+            else:
+                rule_dest.unlink()
+                print(f"Removed {rule_dest}")
+
     print(f"Uninstall complete. Removed {removed} skill directories.")
     return 0
 
@@ -155,7 +206,7 @@ def uninstall_toolkit(target: Path, scope: str, dry_run: bool = False) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Install Ultimate AI Software Development Toolkit.")
     parser.add_argument("--target", type=Path, default=Path.cwd(), help="Target project directory (default: CWD)")
-    parser.add_argument("--scope", choices=["project", "global"], default="project", help="Install into project or global user config")
+    parser.add_argument("--scope", choices=["project", "global", "plugin"], default="project", help="Install into project (.agents/skills), global user config, or Antigravity plugin (~/.gemini/config/plugins)")
     parser.add_argument("--all", action="store_true", help="Install all custom skills regardless of project stack detection")
     parser.add_argument("--categories", nargs="+", help="Install only specific categories (e.g. frontend backend infrastructure)")
     parser.add_argument("--with-upstream", action="store_true", help="Also run upstream npx/claude/uv installers")
@@ -188,8 +239,15 @@ def main() -> int:
     target_dirs = resolve_target_dirs(target, args.scope)
     summary: dict[str, list[str]] = {"installed": [], "unchanged": [], "skipped": [], "upstream_ok": [], "upstream_failed": []}
 
+    if args.scope == "plugin":
+        print(install_plugin_bundle(args.dry_run))
+    elif args.scope == "project":
+        rule_status = install_project_rule(target, args.dry_run)
+        if rule_status not in ("unchanged", "missing_rule_source"):
+            print(rule_status)
+
     for skill in skills_manifest.get("custom_skills", []):
-        if not skill_matches_project(skill, signals, args.all or args.scope == "global", categories):
+        if not skill_matches_project(skill, signals, args.all or args.scope in ("global", "plugin"), categories):
             summary["skipped"].append(skill["name"])
             continue
         src = TOOLKIT_ROOT / skill["path"]

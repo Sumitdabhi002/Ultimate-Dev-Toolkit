@@ -34,7 +34,7 @@ def validate_skill_md(skill_md: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate Ultimate Dev Toolkit.")
     parser.add_argument("--target", type=Path, help="Optional target project directory to verify installed skills")
-    parser.add_argument("--scope", choices=["project", "global"], default="project")
+    parser.add_argument("--scope", choices=["project", "global", "plugin"], default="project")
     args = parser.parse_args()
 
     errors: list[str] = []

@@ -8,7 +8,7 @@
 #>
 param(
     [string]$Target = (Get-Location).Path,
-    [ValidateSet("project", "global")][string]$Scope = "project",
+    [ValidateSet("project", "global", "plugin")][string]$Scope = "project",
     [switch]$All,
     [string[]]$Categories,
     [switch]$WithUpstream,

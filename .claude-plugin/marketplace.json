@@ -1,0 +1,13 @@
+{
+  "name": "ultimate-dev-toolkit",
+  "owner": {
+    "name": "SUMIT"
+  },
+  "plugins": [
+    {
+      "name": "ultimate-dev-toolkit",
+      "source": "./",
+      "description": "All-in-one AI software development toolkit with stack-aware engineering skills and workflows."
+    }
+  ]
+}
