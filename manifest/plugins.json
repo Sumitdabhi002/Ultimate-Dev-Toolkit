@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "claude_code_plugins": [
+    {
+      "id": "superpowers",
+      "marketplace": "obra/superpowers-marketplace",
+      "plugin": "superpowers@superpowers-marketplace",
+      "category": "workflows",
+      "license": "MIT",
+      "source_repo": "https://github.com/obra/superpowers",
+      "commands": [
+        "claude plugin marketplace add obra/superpowers-marketplace",
+        "claude plugin install superpowers@superpowers-marketplace"
+      ],
+      "slash_commands": [
+        "/plugin marketplace add obra/superpowers-marketplace",
+        "/plugin install superpowers@superpowers-marketplace"
+      ],
+      "antigravity_compatible": true,
+      "notes": "Structured brainstorming, planning, TDD, subagent-driven development, and verification."
+    },
+    {
+      "id": "ponytail",
+      "marketplace": "DietrichGebert/ponytail",
+      "plugin": "ponytail@ponytail",
+      "category": "code-quality",
+      "license": "MIT",
+      "source_repo": "https://github.com/DietrichGebert/ponytail",
+      "commands": [
+        "claude plugin marketplace add DietrichGebert/ponytail",
+        "claude plugin install ponytail@ponytail"
+      ],
+      "slash_commands": [
+        "/plugin marketplace add DietrichGebert/ponytail",
+        "/plugin install ponytail@ponytail"
+      ],
+      "antigravity_compatible": true
+    },
+    {
+      "id": "example-skills",
+      "marketplace": "anthropics/skills",
+      "plugin": "example-skills@anthropic-agent-skills",
+      "category": "ai-development",
+      "license": "Proprietary / Custom (see upstream LICENSE.txt)",
+      "source_repo": "https://github.com/anthropics/skills",
+      "commands": [
+        "claude plugin marketplace add anthropics/skills",
+        "claude plugin install example-skills@anthropic-agent-skills"
+      ],
+      "slash_commands": [
+        "/plugin marketplace add anthropics/skills",
+        "/plugin install example-skills@anthropic-agent-skills"
+      ],
+      "antigravity_compatible": false
+    },
+    {
+      "id": "code-simplifier",
+      "marketplace": "anthropics/claude-plugins-official",
+      "plugin": "code-simplifier@claude-plugins-official",
+      "category": "code-quality",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/anthropics/claude-plugins-official",
+      "commands": [
+        "claude plugin marketplace add anthropics/claude-plugins-official",
+        "claude plugin install code-simplifier@claude-plugins-official"
+      ],
+      "slash_commands": [
+        "/plugin marketplace add anthropics/claude-plugins-official",
+        "/plugin install code-simplifier@claude-plugins-official"
+      ],
+      "antigravity_compatible": false
+    },
+    {
+      "id": "terrashark",
+      "marketplace": "LukasNiessen/terrashark",
+      "plugin": "terrashark",
+      "category": "infrastructure",
+      "license": "MIT",
+      "source_repo": "https://github.com/LukasNiessen/terrashark",
+      "commands": [
+        "claude plugin marketplace add LukasNiessen/terrashark",
+        "claude plugin install terrashark"
+      ],
+      "slash_commands": [
+        "/plugin marketplace add LukasNiessen/terrashark",
+        "/plugin install terrashark"
+      ],
+      "antigravity_compatible": false
+    }
+  ]
+}

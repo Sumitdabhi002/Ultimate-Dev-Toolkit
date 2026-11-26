@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "runtime_requirements": {
+    "git": {
+      "required": true,
+      "min_version": "2.30.0",
+      "purpose": "Cloning toolkit and managing skill updates"
+    },
+    "python": {
+      "required": true,
+      "min_version": "3.10",
+      "purpose": "Running setup.py, validate.py, and update.py"
+    },
+    "node": {
+      "required": false,
+      "min_version": "18.0.0",
+      "purpose": "Required for npx skills and @c0x12c/ai-toolkit"
+    },
+    "uv": {
+      "required": false,
+      "purpose": "Required for installing Graphify CLI (uv tool install graphifyy)"
+    },
+    "claude": {
+      "required": false,
+      "purpose": "Required for Claude Code /plugin marketplace installations"
+    }
+  },
+  "cli_tools": [
+    {
+      "id": "graphify",
+      "package": "graphifyy",
+      "source_repo": "https://github.com/Graphify-Labs/graphify",
+      "install_command": "uv tool install graphifyy",
+      "post_install": "graphify install",
+      "fallback_install": "pip install --user graphifyy",
+      "license": "MIT",
+      "category": "workflows",
+      "purpose": "Local deterministic AST knowledge graph for codebases, SQL schemas, and docs."
+    }
+  ]
+}
